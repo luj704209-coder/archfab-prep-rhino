@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchFabPrep — Rhino 8 &amp; 7 CAD Cleanup, Unroll, Kerf &amp; Sheet Nesting</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --cut: #ef4444;
+      --amber: #f59e0b;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 36px 20px 64px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    h1 { font-size: clamp(30px, 4.5vw, 46px); margin: 14px 0 12px; line-height: 1.12; }
+    p.lead { font-size: 18px; color: var(--muted); max-width: 760px; margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .btn-primary { background: var(--accent); color: #0b1120; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--accent); font-family: ui-monospace, monospace; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .demo-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 36px;
+    }
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .price-tag { font-size: 32px; font-weight: 800; margin: 10px 0; }
+    ul { padding-left: 18px; color: var(--muted); font-size: 14px; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 5px; color: #e2e8f0; }
+    .note { font-size: 13px; color: var(--muted); margin-top: 28px; border-top: 1px solid var(--border); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Rhino 8 (.NET 7+) &amp; Rhino 7 (.NET 4.8) · Native Commands + Grasshopper</span>
+    <h1>Stop wasting studio hours fixing messy CAD imports before laser &amp; CNC cuts.</h1>
+    <p class="lead">
+      <strong>ArchFabPrep</strong> flattens Z-drift, purges double-cut overlapping lines, batch-unrolls developable surfaces with engraved part tags, cleans survey contours, and nests kerf-compensated sheets in one Rhino/Grasshopper workflow.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/luj704209-coder/archfab-prep-rhino">Install Free Trial (Yak / GitHub)</a>
+      <a class="btn btn-secondary" href="#pricing">Get Pro Perpetual Key — $29</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>ArchFabClean</h3>
+        <p>Flattens Z-drift to XY, purges duplicate overlapping segments &amp; micro-slivers, joins open boundaries, and auto-layers into <code>FAB_CUT_OUTER</code> &amp; <code>FAB_CUT_INNER</code>.</p>
+      </div>
+      <div class="card">
+        <h3>ArchFabUnroll</h3>
+        <p>Batch-unrolls developable Breps flat onto XY with fold lines, spacing, and automatic <code>U-01..</code> vector labels instead of piling parts at the origin.</p>
+      </div>
+      <div class="card">
+        <h3>ArchFabNest</h3>
+        <p>Groups islands inside outer perimeters, applies +/- kerf compensation, packs multi-sheet laser/CNC beds with 90° rotation, and exports CSV cut reports.</p>
+      </div>
+      <div class="card">
+        <h3>ArchFabTopo</h3>
+        <p>Buckets erratic survey contours by Z-elevation step, joins broken contour arcs per elevation level, and simplifies dense vertices ready for <code>MeshPatch</code>.</p>
+      </div>
+    </div>
+
+    <div class="demo-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <strong>Verified Live in Rhino 8.37 — <code>ArchFabPrep_Demo.3dm</code> All-4-Commands Run</strong>
+        <span style="color:var(--ok);font-size:13px;font-weight:600;">Red = Outer Cut · Blue = Inner Hole · Green = Interior Fold Seam · Teal = Z-Leveled Topo</span>
+      </div>
+      <img src="assets/rhino8_top_showcase.jpg" alt="ArchFabPrep Rhino 8 live viewport showing cleaned CAD, unrolled folded panels, nested laser sheet, and leveled survey contours" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--border);display:block;margin-bottom:12px;" />
+      <p style="margin:0;font-size:13px;color:var(--muted);">
+        Real Rhino 8 viewport output from <a href="https://github.com/luj704209-coder/archfab-prep-rhino/tree/main/samples" style="color:var(--accent);">samples/ArchFabPrep_Demo.3dm</a>: <code>ArchFabClean</code> purged 3 overlapping duplicates + 1 micro-sliver; <code>ArchFabUnroll</code> extracted 4 interior fold seams (<code>U-01</code>, <code>U-02</code>); <code>ArchFabNest</code> packed Sheet 1 with kerf compensation &amp; guaranteed 6 mm part clearance; <code>ArchFabTopo</code> leveled 16 survey fragments into 4 closed Z-contours.
+      </p>
+    </div>
+
+    <div id="pricing" class="pricing">
+      <div class="card">
+        <h3 style="color:var(--text);">Free Studio Tier</h3>
+        <div class="price-tag">$0</div>
+        <ul>
+          <li><strong>Unlimited</strong> <code>ArchFabClean</code> &amp; <code>ArchFabTopo</code></li>
+          <li><code>ArchFabUnroll</code> &amp; <code>ArchFabNest</code> up to 12 parts per batch</li>
+          <li>Both Rhino 8 (.NET 7+) and Rhino 7 (.NET 4.8) binaries</li>
+          <li>Native Grasshopper components included</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:var(--accent);">
+        <h3>ArchFabPrep Pro (Perpetual)</h3>
+        <div class="price-tag">$29 <span style="font-size:14px;color:var(--muted);font-weight:400;">one-time</span></div>
+        <ul>
+          <li><strong>Unlimited</strong> parts &amp; multi-sheet nesting batches</li>
+          <li>Full laser/CNC kerf compensation + CSV cut-length reports</li>
+          <li>30-day offline grace cache for air-gapped studio/fab-lab PCs</li>
+          <li>Activate anytime via <code>ArchFabLicense</code> inside Rhino</li>
+        </ul>
+        <p style="margin-top:12px;font-size:13px;color:var(--accent);">Pro checkout launching via Polar (Dec 2026) — install via Rhino PackageManager / GitHub Releases.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      ArchFabPrep v1.0.0 · Dual-targeted Rhino 8 &amp; Rhino 7 · Zero external telemetry except optional manual license key validation via <code>api.polar.sh</code>.
+    </div>
+  </div>
+</body>
+</html>

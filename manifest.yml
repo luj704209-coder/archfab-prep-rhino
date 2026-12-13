@@ -1,0 +1,22 @@
+---
+name: ArchFabPrep
+version: 1.0.0
+authors:
+- ArchFabPrep
+description: >-
+  One-click Rhino 8 & 7 AEC fabrication prep: flatten & deduplicate messy CAD/DXF curves,
+  batch-unroll developable surfaces with part tags, clean survey topo contours, and nest
+  kerf-compensated sheets with utilization & CSV cut reports. Free for CAD cleanup, topo,
+  and <=12 parts; optional Pro license unlocks unlimited batch fabrication.
+url: https://luj704209-coder.github.io/archfab-prep-rhino/
+keywords:
+- fabrication
+- laser
+- nesting
+- cad
+- cleanup
+- unroll
+- grasshopper
+- topography
+- architecture
+icon: icon.png

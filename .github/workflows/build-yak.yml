@@ -1,0 +1,56 @@
+name: Build & Package Rhino Yak
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-yak:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build Rhino Plugin (.rhp) and Grasshopper (.gha) for net7.0 & net48
+        shell: pwsh
+        run: |
+          dotnet build ArchFabPrep.csproj -c Release -f net7.0-windows -o dist_yak_rh8/net7.0
+          dotnet build ArchFabPrepGH.csproj -c Release -f net7.0-windows -o dist_yak_rh8/net7.0
+          dotnet build ArchFabPrep.csproj -c Release -f net48 -o dist_yak_rh8/net48
+          dotnet build ArchFabPrepGH.csproj -c Release -f net48 -o dist_yak_rh8/net48
+
+      - name: Run deterministic unit tests
+        shell: pwsh
+        run: |
+          C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:exe /out:ArchFabTests.exe src\Core\FabMath.cs src\Licensing\PolarLicenseService.cs tests\ArchFabTests.cs
+          .\ArchFabTests.exe
+
+      - name: Stage Multi-Target Rhino 8 & Rhino 7 Yak Packages
+        shell: pwsh
+        run: |
+          Copy-Item manifest.yml dist_yak_rh8/ -Force
+          Copy-Item icon.png dist_yak_rh8/ -Force
+          New-Item -ItemType Directory -Path dist_yak_rh7 -Force | Out-Null
+          Copy-Item dist_yak_rh8/net48/* dist_yak_rh7/ -Force
+          Copy-Item manifest.yml dist_yak_rh7/ -Force
+          Copy-Item icon.png dist_yak_rh7/ -Force
+
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $yak8 = "$PWD\archfabprep-1.0.0-rh8_0-any.yak"
+          $yak7 = "$PWD\archfabprep-1.0.0-rh7_0-any.yak"
+          if (Test-Path $yak8) { Remove-Item $yak8 -Force }
+          if (Test-Path $yak7) { Remove-Item $yak7 -Force }
+          [System.IO.Compression.ZipFile]::CreateFromDirectory("$PWD\dist_yak_rh8", $yak8)
+          [System.IO.Compression.ZipFile]::CreateFromDirectory("$PWD\dist_yak_rh7", $yak7)
+          Get-Item *.yak
+
+      - name: Upload Yak Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArchFabPrep-yak-package
+          path: "*.yak"

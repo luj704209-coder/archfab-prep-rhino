@@ -1,0 +1,10 @@
+build/
+out_rhp/
+out_gha/
+dist_yak/
+dist_yak_rh8/
+dist_yak_rh7/
+bin/
+obj/
+*.yak
+*.exe
